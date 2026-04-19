@@ -1,0 +1,6 @@
+Metric,Random Forest,SVM (RBF)
+Accuracy,0.9100,0.8265
+Precision,0.9116,0.9071
+Recall,0.9100,0.8265
+F1-Score,0.9103,0.8004
+ROC-AUC,1.0000,1.0000

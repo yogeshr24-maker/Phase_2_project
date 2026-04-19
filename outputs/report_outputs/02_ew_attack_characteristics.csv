@@ -1,0 +1,7 @@
+Attack Characteristic,Normal Signal,Attack Signal,Difference
+FFT Variance (Signal Distortion),376.6833,356.1990,20.4843
+Cross-Correlation (Interference),0.9950,0.6832,0.3119
+Spectral Entropy (Randomness),0.7493,0.8925,0.1432
+Peak Delay Shift (Timing),0.000442,0.000313,0.000129
+Mean Amplitude Change,0.6484,0.8381,0.1897
+SNR Degradation,20.0068,-0.3088,20.3156

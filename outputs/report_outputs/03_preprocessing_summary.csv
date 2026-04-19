@@ -1,0 +1,7 @@
+Metric,Value
+Training Samples,8000
+Test Samples,2000
+Total Samples,10000
+Features,7
+Classes,5
+Train/Test Ratio,4.00

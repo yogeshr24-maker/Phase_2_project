@@ -1,0 +1,14 @@
+Combined end-to-end accuracy: 0.9070
+
+Combined classification report:
+              precision    recall  f1-score   support
+
+           0     0.7438    0.8200    0.7800       400
+           1     1.0000    1.0000    1.0000       400
+           2     0.9949    0.9775    0.9861       400
+           3     0.8060    0.7375    0.7702       400
+           4     1.0000    1.0000    1.0000       400
+
+    accuracy                         0.9070      2000
+   macro avg     0.9089    0.9070    0.9073      2000
+weighted avg     0.9089    0.9070    0.9073      2000

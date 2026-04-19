@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Q1 Journal-level architecture diagram (SVG) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <style>
+    .title { font: bold 22px Arial, Helvetica, sans-serif; fill: #0b3d91 }
+    .subtitle { font: 14px Arial, Helvetica, sans-serif; fill: #333 }
+    .box { fill: #f7f9fc; stroke: #225196; stroke-width:2; rx:10; }
+    .box-strong { fill: #e9f0fb; stroke: #133e7b; stroke-width:2.5; rx:12 }
+    .text { font: 13px Arial, Helvetica, sans-serif; fill: #111 }
+    .small { font: 12px Arial, Helvetica, sans-serif; fill: #333 }
+    .arrow { stroke: #2b5fa7; stroke-width:2.2; fill: none; marker-end: url(#arrowhead) }
+    .dashed { stroke-dasharray:6 5 }
+  </style>
+
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2b5fa7" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="40" y="36" class="title">Q1 Journal-level Architecture: Explainable & Robust Radar Anomaly Detection</text>
+  <text x="40" y="60" class="subtitle">End-to-end pipeline: safe dataset generation → preprocessing → feature engineering → models → robustness & XAI → two-stage detection</text>
+
+  <!-- Data generation -->
+  <g transform="translate(60,110)">
+    <rect class="box-strong" width="260" height="90" />
+    <text x="20" y="38" class="text">Synthetic Radar Dataset</text>
+    <text x="20" y="62" class="small">(LFM chirps, safe anomaly proxies A–D)</text>
+    <!-- cylinder icon -->
+    <ellipse cx="220" cy="22" rx="24" ry="10" fill="#dbeafe" stroke="#225196" />
+    <rect x="196" y="22" width="48" height="36" fill="#dbeafe" stroke="#225196" />
+    <ellipse cx="220" cy="58" rx="24" ry="10" fill="#dbeafe" stroke="#225196" />
+  </g>
+
+  <!-- Preprocessing -->
+  <g transform="translate(370,110)">
+    <rect class="box" width="260" height="90" />
+    <text x="18" y="36" class="text">Preprocessing</text>
+    <text x="18" y="58" class="small">load, validate, split, scale (Standard / MinMax)</text>
+    <!-- gear icon simplified -->
+    <g transform="translate(200,18)">
+      <circle cx="0" cy="0" r="16" fill="#fff" stroke="#225196" />
+      <rect x="-2" y="-22" width="4" height="8" fill="#225196" />
+      <rect x="-2" y="16" width="4" height="8" fill="#225196" transform="rotate(45)" />
+    </g>
+  </g>
+
+  <!-- Feature engineering (classical vs quantum-inspired) -->
+  <g transform="translate(680,110)">
+    <rect class="box" width="300" height="130" />
+    <text x="18" y="30" class="text">Feature Engineering</text>
+    <text x="18" y="52" class="small">Classical features: mean, std, peak_delay, SNR</text>
+    <text x="18" y="72" class="small">Quantum-inspired: FFT variance, spectral entropy, cross-corr</text>
+    <!-- split icon -->
+    <line x1="220" y1="36" x2="220" y2="100" stroke="#225196" stroke-width="2" />
+  </g>
+
+  <!-- Models block -->
+  <g transform="translate(200,260)">
+    <rect class="box-strong" width="1000" height="110" />
+    <text x="16" y="34" class="text">Model Training & Baselines</text>
+    <text x="16" y="56" class="small">SVM (RBF) baseline • Random Forest baseline • Quantum‑enhanced vs Classical</text>
+
+    <!-- model icons -->
+    <rect x="120" y="70" width="140" height="24" rx="6" fill="#fff" stroke="#225196" />
+    <text x="140" y="88" class="small">SVM (RBF)</text>
+
+    <rect x="320" y="70" width="180" height="24" rx="6" fill="#fff" stroke="#225196" />
+    <text x="345" y="88" class="small">Random Forest</text>
+
+    <rect x="560" y="70" width="220" height="24" rx="6" fill="#fff" stroke="#225196" />
+    <text x="580" y="88" class="small">Model Comparison & Metrics</text>
+  </g>
+
+  <!-- Arrows: data -> preprocessing -> features -> models -->
+  <path class="arrow" d="M320 160 L370 160" />
+  <path class="arrow" d="M630 160 L680 160" />
+  <path class="arrow" d="M800 240 L800 260" />
+  <path class="arrow" d="M500 220 L500 260" />
+
+  <!-- Low-SNR experiments and SHAP (parallel evaluation) -->
+  <g transform="translate(90,410)">
+    <rect class="box" width="560" height="130" />
+    <text x="18" y="30" class="text">Low‑SNR Robustness Experiments</text>
+    <text x="18" y="54" class="small">Inject controlled gaussian noise into features → evaluate models at multiple SNR levels (10, 5, 0, −5, −10 dB)</text>
+    <text x="18" y="76" class="small">Save: Accuracy vs SNR plots, per‑model CSV metrics</text>
+    <!-- flask icon -->
+    <rect x="490" y="32" width="40" height="60" rx="6" fill="#fff" stroke="#225196" />
+  </g>
+
+  <g transform="translate(680,410)">
+    <rect class="box" width="520" height="130" />
+    <text x="18" y="30" class="text">Explainable AI (SHAP)</text>
+    <text x="18" y="54" class="small">TreeExplainer on Random Forest → global & class‑wise feature attributions</text>
+    <text x="18" y="76" class="small">Generate summary plot, bar plots, per‑class SHAP visuals</text>
+    <!-- magnifying glass icon -->
+    <circle cx="480" cy="70" r="18" fill="#fff" stroke="#225196" />
+    <rect x="497" y="87" width="20" height="5" transform="rotate(30 497 87)" fill="#225196" />
+  </g>
+
+  <!-- Arrows from Models to Experiments and SHAP -->
+  <path class="arrow" d="M520 300 L350 410" />
+  <path class="arrow" d="M840 300 L940 410" />
+
+  <!-- Two-stage detection block -->
+  <g transform="translate(420,580)">
+    <rect class="box-strong" width="560" height="140" />
+    <text x="18" y="36" class="text">Two‑Stage Detection Architecture</text>
+    <text x="18" y="62" class="small">Stage 1: Binary Detector (Normal vs Attack)</text>
+    <text x="18" y="82" class="small">Stage 2: Attack Classifier (classes 1–4) trained on attack samples</text>
+    <text x="18" y="102" class="small">Outputs: detection metrics, confusion matrix, end‑to‑end report</text>
+    <!-- two boxes inside -->
+    <rect x="360" y="30" width="160" height="30" rx="6" fill="#fff" stroke="#133e7b" />
+    <text x="370" y="50" class="small">Stage 1 Detector</text>
+    <rect x="360" y="70" width="160" height="30" rx="6" fill="#fff" stroke="#133e7b" />
+    <text x="370" y="90" class="small">Stage 2 Classifier</text>
+  </g>
+
+  <!-- Arrows from SHAP and Low-SNR into Two-stage and Outputs -->
+  <path class="arrow dashed" d="M340 470 L520 600" />
+  <path class="arrow dashed" d="M980 470 L820 600" />
+
+  <!-- Outputs -->
+  <g transform="translate(1040,680)">
+    <rect class="box" width="280" height="120" />
+    <text x="16" y="36" class="text">Saved Artifacts</text>
+    <text x="16" y="60" class="small">Models (joblib), Figures (png), CSV metrics, reports (txt)</text>
+    <text x="16" y="80" class="small">Figures suitable for Q1/Q3 publication (high‑quality SVG/PNG)</text>
+  </g>
+
+  <path class="arrow" d="M820 660 L1040 740" />
+
+  <!-- Footer note -->
+  <text x="40" y="860" class="small">Figure: End‑to‑end architecture for explainable and robust radar anomaly detection. All labels checked for spelling and arrow directions verified.</text>
+
+</svg>

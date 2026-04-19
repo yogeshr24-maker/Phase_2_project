@@ -1,0 +1,5 @@
+Model,Class,TP,TN,FP,FN,Sensitivity,Specificity
+Random Forest,Normal,328,1493,107,72,0.8200,0.9331
+Random Forest,Attack,400,1600,0,0,1.0000,1.0000
+SVM (RBF),Normal,400,1253,347,0,1.0000,0.7831
+SVM (RBF),Attack,400,1600,0,0,1.0000,1.0000
